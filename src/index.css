@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #09090b;
+  --header-bg: rgba(9, 9, 11, 0.72);
+  --bg-elevated: rgba(24, 24, 27, 0.72);
+  --bg-subtle: rgba(255, 255, 255, 0.04);
+  --bg-subtle-hover: rgba(255, 255, 255, 0.08);
+  --toolbar-bg: rgba(255, 255, 255, 0.015);
+  --table-head-bg: rgba(255, 255, 255, 0.02);
+  --row-hover-bg: rgba(255, 255, 255, 0.028);
+  --input-bg: rgba(9, 9, 11, 0.62);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --surface-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent-primary: #6366f1;
+  --title-accent-gradient: linear-gradient(135deg, #818cf8 0%, #38bdf8 50%, #34d399 100%);
+  --badge-bg: rgba(99, 102, 241, 0.12);
+  --badge-border: rgba(99, 102, 241, 0.26);
+  --badge-text: #a5b4fc;
+  --click-pill-text: #c7d2fe;
+  --link-short: #93c5fd;
+  --link-short-hover: #ffffff;
+  --success-bg: rgba(16, 185, 129, 0.1);
+  --success-border: rgba(16, 185, 129, 0.28);
+  --success-text: #6ee7b7;
+  --copy-chip-bg: rgba(16, 185, 129, 0.18);
+  --copy-chip-bg-hover: rgba(16, 185, 129, 0.3);
+  --copy-chip-text: #ffffff;
+  --warning-bg: rgba(245, 158, 11, 0.1);
+  --warning-border: rgba(245, 158, 11, 0.28);
+  --warning-text: #fcd34d;
+  --danger-bg: rgba(239, 68, 68, 0.12);
+  --danger-border: rgba(239, 68, 68, 0.3);
+  --danger-bg-hover: rgba(239, 68, 68, 0.22);
+  --danger-text: #fca5a5;
+  --glow-1: rgba(99, 102, 241, 0.22);
+  --glow-2: rgba(6, 182, 212, 0.1);
+  --grid-line: rgba(255, 255, 255, 0.025);
+  --scrollbar-track: rgba(24, 24, 27, 0.6);
+  --scrollbar-thumb: rgba(161, 161, 170, 0.25);
+  --scrollbar-thumb-hover: rgba(161, 161, 170, 0.45);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-primary: #f8fafc;
+  --header-bg: rgba(255, 255, 255, 0.82);
+  --bg-elevated: rgba(255, 255, 255, 0.88);
+  --bg-subtle: rgba(15, 23, 42, 0.04);
+  --bg-subtle-hover: rgba(15, 23, 42, 0.08);
+  --toolbar-bg: rgba(15, 23, 42, 0.015);
+  --table-head-bg: rgba(15, 23, 42, 0.025);
+  --row-hover-bg: rgba(99, 102, 241, 0.035);
+  --input-bg: #ffffff;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --surface-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+  --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent-primary: #4f46e5;
+  --title-accent-gradient: linear-gradient(135deg, #4f46e5 0%, #0284c7 55%, #059669 100%);
+  --badge-bg: rgba(79, 70, 229, 0.09);
+  --badge-border: rgba(79, 70, 229, 0.22);
+  --badge-text: #4338ca;
+  --click-pill-text: #4338ca;
+  --link-short: #2563eb;
+  --link-short-hover: #1d4ed8;
+  --success-bg: rgba(16, 185, 129, 0.12);
+  --success-border: rgba(16, 185, 129, 0.32);
+  --success-text: #047857;
+  --copy-chip-bg: rgba(16, 185, 129, 0.14);
+  --copy-chip-bg-hover: rgba(16, 185, 129, 0.24);
+  --copy-chip-text: #065f46;
+  --warning-bg: rgba(245, 158, 11, 0.12);
+  --warning-border: rgba(217, 119, 6, 0.3);
+  --warning-text: #b45309;
+  --danger-bg: rgba(239, 68, 68, 0.09);
+  --danger-border: rgba(220, 38, 38, 0.28);
+  --danger-bg-hover: rgba(239, 68, 68, 0.16);
+  --danger-text: #b91c1c;
+  --glow-1: rgba(99, 102, 241, 0.14);
+  --glow-2: rgba(6, 182, 212, 0.1);
+  --grid-line: rgba(15, 23, 42, 0.04);
+  --scrollbar-track: rgba(226, 232, 240, 0.7);
+  --scrollbar-thumb: rgba(100, 116, 139, 0.35);
+  --scrollbar-thumb-hover: rgba(100, 116, 139, 0.55);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, var(--glow-1), transparent),
+    radial-gradient(ellipse 60% 40% at 85% 15%, var(--glow-2), transparent),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.28);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input {
+  font-family: inherit;
+}

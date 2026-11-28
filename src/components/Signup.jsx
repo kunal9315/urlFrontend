@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { FiArrowLeft, FiLink2 } from "react-icons/fi";
 import styles from "../styles/Auth.module.css";
 import { Context } from "../context/Context";
-import { BACKEND_URL, parseJsonResponse } from "../config";
+import { BACKEND_URL, parseJsonResponse, saveSession } from "../config";
 import PasswordInput from "./PasswordInput";
 import ThemeToggle from "./ThemeToggle";
 
@@ -53,8 +53,7 @@ const Signup = () => {
       .then(parseJsonResponse)
       .then((data) => {
         if (data.success) {
-          localStorage.setItem("isLogin", "true");
-          localStorage.setItem("user", JSON.stringify(data.user));
+          saveSession(data);
           setUser(data.user);
           navigate("/");
         } else {

@@ -1,14 +1,13 @@
 import { useState, useEffect } from "react";
 import { Context } from "./Context";
-import { BACKEND_URL } from "../config";
+import { BACKEND_URL, clearSession, getAuthHeaders } from "../config";
 
 function getStoredUser() {
   try {
     const savedUser = localStorage.getItem("user");
     return savedUser ? JSON.parse(savedUser) : null;
   } catch {
-    localStorage.removeItem("user");
-    localStorage.removeItem("isLogin");
+    clearSession();
     return null;
   }
 }
@@ -46,19 +45,32 @@ const ContextProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    fetch(`${BACKEND_URL}/health`)
-      .then(async (response) => {
-        if (!response.ok) {
-          setOnline(false);
-          return;
-        }
-        const data = await response.json().catch(() => null);
-        setOnline(Boolean(data && data.message));
-      })
-      .catch((error) => {
-        console.error(error);
-        setOnline(false);
-      });
+    let cancelled = false;
+    let retryTimer = null;
+
+    const checkHealth = () => {
+      fetch(`${BACKEND_URL}/health`)
+        .then(async (response) => {
+          if (!response.ok) return false;
+          const data = await response.json().catch(() => null);
+          return Boolean(data && data.message);
+        })
+        .catch(() => false)
+        .then((isUp) => {
+          if (cancelled) return;
+          setOnline(isUp);
+          if (!isUp) {
+            retryTimer = setTimeout(checkHealth, 5000);
+          }
+        });
+    };
+
+    checkHealth();
+
+    return () => {
+      cancelled = true;
+      if (retryTimer) clearTimeout(retryTimer);
+    };
   }, []);
 
   useEffect(() => {
@@ -68,11 +80,11 @@ const ContextProvider = ({ children }) => {
 
     fetch(`${BACKEND_URL}/url/getAll`, {
       credentials: "include",
+      headers: getAuthHeaders(),
     })
       .then((response) => {
         if (response.status === 401 || response.status === 403) {
-          localStorage.removeItem("isLogin");
-          localStorage.removeItem("user");
+          clearSession();
           setUser(null);
           setAllUrls([]);
           throw new Error("Session expired");

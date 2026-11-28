@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { FiArrowRight, FiLink2, FiLogOut } from "react-icons/fi";
 import styles from "../styles/header.module.css";
 import { Context } from "../context/Context";
-import { BACKEND_URL } from "../config";
+import { BACKEND_URL, clearSession } from "../config";
 import ThemeToggle from "./ThemeToggle";
 
 const Header = () => {
@@ -20,8 +20,7 @@ const Header = () => {
         console.error("Logout failed:", err);
       })
       .finally(() => {
-        localStorage.removeItem("isLogin");
-        localStorage.removeItem("user");
+        clearSession();
         setUser(null);
         setAllUrls([]);
         navigate("/login");

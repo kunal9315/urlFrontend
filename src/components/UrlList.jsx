@@ -17,7 +17,12 @@ import {
 import { IoQrCodeOutline } from "react-icons/io5";
 import styles from "../styles/UrlList.module.css";
 import { Context } from "../context/Context";
-import { BACKEND_URL, parseJsonResponse } from "../config";
+import {
+  BACKEND_URL,
+  clearSession,
+  getAuthHeaders,
+  parseJsonResponse,
+} from "../config";
 import QrCodeModal from "./QrCodeModal";
 
 function getDomainInfo(rawUrl) {
@@ -84,13 +89,13 @@ const UrlList = () => {
         {
           method: "PATCH",
           credentials: "include",
+          headers: getAuthHeaders(),
         }
       );
       const data = await parseJsonResponse(res);
 
       if (res.status === 401) {
-        localStorage.removeItem("isLogin");
-        localStorage.removeItem("user");
+        clearSession();
         setUser(null);
         setAllUrls([]);
         setActionError("Session expired. Please sign in again.");
@@ -135,13 +140,13 @@ const UrlList = () => {
         {
           method: "DELETE",
           credentials: "include",
+          headers: getAuthHeaders(),
         }
       );
       const data = await parseJsonResponse(res);
 
       if (res.status === 401) {
-        localStorage.removeItem("isLogin");
-        localStorage.removeItem("user");
+        clearSession();
         setUser(null);
         setAllUrls([]);
         setActionError("Session expired. Please sign in again.");

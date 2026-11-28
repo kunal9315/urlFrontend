@@ -12,7 +12,12 @@ import {
 import { IoQrCodeOutline } from "react-icons/io5";
 import styles from "../styles/shortner.module.css";
 import { Context } from "../context/Context";
-import { BACKEND_URL, parseJsonResponse } from "../config";
+import {
+  BACKEND_URL,
+  clearSession,
+  getAuthHeaders,
+  parseJsonResponse,
+} from "../config";
 import QrCodeModal from "./QrCodeModal";
 
 const Shortner = () => {
@@ -48,9 +53,9 @@ const Shortner = () => {
     fetch(`${BACKEND_URL}/url/short`, {
       method: "POST",
       credentials: "include",
-      headers: {
+      headers: getAuthHeaders({
         "Content-Type": "application/json",
-      },
+      }),
       body: JSON.stringify({ longUrls: trimmed }),
     })
       .then(async (res) => {
@@ -78,8 +83,7 @@ const Shortner = () => {
           status === 401 ||
           data.message === "Unauthorized - Invalid token"
         ) {
-          localStorage.removeItem("isLogin");
-          localStorage.removeItem("user");
+          clearSession();
           setUser(null);
           setAllUrls([]);
           setFeedback({

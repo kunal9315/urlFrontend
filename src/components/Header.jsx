@@ -47,9 +47,8 @@ const Header = () => {
           <ThemeToggle />
 
           <div
-            className={`${styles.statusPill} ${
-              online ? styles.statusOnline : styles.statusOffline
-            }`}
+            className={`${styles.statusPill} ${online ? styles.statusOnline : styles.statusOffline
+              }`}
             title={online ? "Backend API is reachable" : "Waiting for backend API"}
           >
             <span className={styles.statusDot} />
